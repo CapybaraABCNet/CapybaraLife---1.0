@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Простая Капибара</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #87CEEB, #98FB98);
+            font-family: 'Courier New', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .game-box {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 400px;
+        }
+        
+        .capybara {
+            font-size: 60px;
+            margin: 20px 0;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .status {
+            background: #f0f8ff;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .button {
+            background: #8B4513;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            margin: 5px;
+            transition: background 0.3s;
+        }
+        
+        .button:hover {
+            background: #A0522D;
+        }
+        
+        .message {
+            background: #e8f5e8;
+            border-left: 4px solid #4CAF50;
+            padding: 10px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        h1 {
+            color: #8B4513;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-box">
+        <h1>🦫 Простая Капибара 🦫</h1>
+        
+        <div class="capybara" id="capybara">🦫</div>
+        
+        <div class="status">
+            <div>Счастье: <span id="happy">75</span>/100</div>
+            <div>Сытость: <span id="hungry">75</span>/100</div>
+        </div>
+        
+        <div>
+            <button class="button" onclick="feed()">🌿 Покормить</button>
+            <button class="button" onclick="play()">🎮 Поиграть</button>
+        </div>
+        
+        <div>
+            <button class="button" onclick="sleep()">😴 Спать</button>
+            <button class="button" onclick="swim()">💦 Плавать</button>
+        </div>
+
+        <div>
+            <button class="button" onclick="learn()">🎓 Учиться</button>
+            <button class="button" onclick="prog()">💻 Программировать</button>
+        </div>
+        
+        <div class="message" id="message">
+            Нажмите кнопки, чтобы ухаживать за капибарой!
+        </div>
+    </div>
+
+    <script>
+        let happy = 75;
+        let hungry = 75;
+        
+        function updateDisplay() {
+            document.getElementById('happy').textContent = happy;
+            document.getElementById('hungry').textContent = hungry;
+        }
+        
+        function showMessage(text) {
+            document.getElementById('message').textContent = text;
+        }
+
+        function feed() {
+            hungry = Math.min(100, hungry + 10);
+            happy = Math.min(100, happy + 10);
+            updateDisplay();
+            showMessage("Ваша капибара поела❤️");
+        }
+
+        function play() {
+            happy = Math.min(100, happy + 10);
+            updateDisplay();
+            showMessage("🕹️ Ваша капибара поиграла! Ей весело)");
+        }
+        
+        function sleep() {
+            happy = Math.min(100, happy + 10);
+            updateDisplay();
+            showMessage("😴 ваша капибара поспала, она довольная)")
+        }
+
+        function swim() {
+            happy = Math.min(100, happy + 10);
+            hungry = Math.min(100, hungry - 15);
+            updateDisplay();
+            showMessage("🏊 Ваша капибара поплавала)");
+        }
+
+        function learn() {
+            hungry = Math.min(100, hungry - 5);
+            updateDisplay();
+            showMessage("🎓 ваша капибара закончила уроки!");
+        }
+
+        function prog() {
+            hungry = Math.min(100, hungry - 5);
+            updateDisplay();
+            showMessage("💻 Ваша капибара закончила программу!");
+        }
+
+        setInterval(() => {
+            happy = Math.max(0, happy - 1);
+            hungry = Math.max(0, hungry - 1);
+            updateDisplay();
+            
+            if (happy < 10) {
+                showMessage("🕹️ Поиграйте с капибарой! Ей скучно и грустно!😓");
+            }
+            if (hungry < 15) {
+                showMessage("🍊 Накормите Капибару! Она хочет есть!");
+            }
+           
+            if (hungry > 90) {
+                showMessage("🤢 Ваша капибара не хочет есть");
+            }
+        }, 3000);
+        
+        
+        updateDisplay();
+    </script>
+    </script>
+</body>
+</html>
